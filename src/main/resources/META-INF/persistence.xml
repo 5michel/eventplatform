@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<persistence version="3.0" xmlns="https://jakarta.ee/xml/ns/persistence" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="https://jakarta.ee/xml/ns/persistence https://jakarta.ee/xml/ns/persistence/persistence_3_0.xsd">
+    <!-- Define Persistence Unit -->
+      <persistence-unit name="eventplatformPU" transaction-type="JTA">
+
+    <!-- Source de données JNDI configurée dans GlassFish Admin Console -->
+    <jta-data-source>jdbc/eventplatformDS</jta-data-source>
+
+    <!-- Liste explicite des entités JPA -->
+    <class>com.eventplatform.entity.User</class>
+    <class>com.eventplatform.entity.Event</class>
+    <class>com.eventplatform.entity.Ticket</class>
+    <class>com.eventplatform.entity.TypeBillet</class>
+    <class>com.eventplatform.entity.Paiement</class>
+    <class>com.eventplatform.entity.Categorie</class>
+
+    <properties>
+      <!-- Dialecte MySQL 8 pour Hibernate -->
+      <property name="hibernate.dialect"
+                value="org.hibernate.dialect.MySQL8Dialect"/>
+      <!-- Affiche les SQL dans les logs NetBeans (console) -->
+      <property name="hibernate.show_sql" value="true"/>
+      <property name="hibernate.format_sql" value="true"/>
+      <!-- validate : vérifie le schéma sans le modifier -->
+      <property name="hibernate.hbm2ddl.auto" value="validate"/>
+    </properties>
+  </persistence-unit>
+
+</persistence>

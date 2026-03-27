@@ -1,0 +1,18 @@
+<!-- src/main/webapp/WEB-INF/glassfish-web.xml -->
+<glassfish-web-app>
+  <context-root>/eventplatform</context-root>
+
+  <!-- Liaison roles Java EE <-> groupes GlassFish Realm -->
+  <security-role-mapping>
+    <role-name>ADMIN</role-name>
+    <group-name>ADMIN</group-name>
+  </security-role-mapping>
+  <security-role-mapping>
+    <role-name>ORGANISATEUR</role-name>
+    <group-name>ORGANISATEUR</group-name>
+  </security-role-mapping>
+  <security-role-mapping>
+    <role-name>PARTICIPANT</role-name>
+    <group-name>PARTICIPANT</group-name>
+  </security-role-mapping>
+</glassfish-web-app>
